@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FF5B2E">
+<meta name="description" content="Binq - L'application de livraison à la demande. Repas, courses, colis et plus, livrés chez vous en moins de 30 minutes.">
+<title>Binq — La livraison à la demande, en un clic</title>
+<link rel="icon" type="image/png" href="binq-logo.png">
+<link rel="apple-touch-icon" href="binq-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     DESIGN TOKENS - Système harmonisé
+     ============================================ */
+  :root{
+    /* Palette - Orange comme couleur principale (logo) */
+    --ink:#0B0F0E;
+    --ink-soft:#3a3f3e;
+    --ink-muted:#6a6f6e;
+    --bg:#FFF8EC;
+    --bg-2:#FFEFD0;
+    --cream:#FFF3D6;
+    --white:#FFFFFF;
+    
+    /* Couleur principale dérivée du logo */
+    --orange:#FF5B2E;
+    --orange-light:#FF8A5C;
+    --orange-dark:#E84718;
+    
+    /* Accents complémentaires (palette réduite et harmonisée) */
+    --lime:#D4FF3F;
+    --mint:#79F2C0;
+    --pink:#FFB7C5;
+    --violet:#5B3FFF;
+    
+    /* Effets visuels */
+    --shadow:6px 6px 0 var(--ink);
+    --shadow-lg:8px 8px 0 var(--ink);
+    --shadow-sm:3px 3px 0 var(--ink);
+    --radius:20px;
+    --radius-lg:28px;
+    --radius-sm:14px;
+    
+    /* Espacements fluides (clamp pour responsive) */
+    --space-section:clamp(60px, 10vw, 120px);
+    --space-container:clamp(20px, 5vw, 40px);
+    
+    /* Typographie fluide */
+    --fs-h1:clamp(40px, 7vw, 84px);
+    --fs-h2:clamp(32px, 5.5vw, 64px);
+    --fs-h3:clamp(20px, 2.5vw, 26px);
+    --fs-lede:clamp(16px, 2vw, 20px);
+    --fs-body:clamp(14px, 1.6vw, 16px);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  *,*::before,*::after{-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Manrope',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  h1,h2,h3,h4{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.05}
+  a{color:inherit;text-decoration:none}
+  img,svg{max-width:100%;display:block}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+  /* Grain texture overlay */
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:1;
+    opacity:0.35;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Container universel */
+  .container{
+    max-width:1280px;
+    margin:0 auto;
+    padding-left:var(--space-container);
+    padding-right:var(--space-container);
+  }
+
+  /* ============================================
+     NAVIGATION
+     ============================================ */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    background:rgba(255,248,236,0.88);
+    border-bottom:2px solid var(--ink);
+  }
+  .nav-inner{
+    padding-top:16px;padding-bottom:16px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;
+  }
+  .logo{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:800;
+    font-size:clamp(22px, 3vw, 28px);
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo-mark{
+    width:clamp(32px, 5vw, 40px);
+    height:clamp(32px, 5vw, 40px);
+    display:flex;align-items:center;justify-content:center;
+    filter:drop-shadow(2px 2px 0 var(--ink));
+    transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+    flex-shrink:0;
+  }
+  .logo:hover .logo-mark{transform:rotate(-15deg) scale(1.08)}
+  .logo-mark svg{width:100%;height:100%}
+  
+  .nav-links{
+    display:flex;gap:clamp(16px, 2.5vw, 32px);
+    font-weight:500;font-size:15px;
+  }
+  .nav-links a{position:relative;padding:6px 0;transition:color .2s}
+  .nav-links a:hover{color:var(--orange)}
+  
+  .nav-cta{
+    background:var(--ink);color:var(--bg);
+    padding:11px 20px;border-radius:999px;
+    font-weight:700;font-size:14px;
+    border:2px solid var(--ink);
+    transition:all .15s;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--lime);color:var(--ink);transform:translate(-2px,-2px);box-shadow:var(--shadow-sm)}
+  
+  /* Menu mobile burger */
+  .nav-burger{
+    display:none;
+    width:44px;height:44px;
+    border:2px solid var(--ink);
+    border-radius:12px;
+    background:var(--white);
+    flex-direction:column;gap:5px;
+    align-items:center;justify-content:center;
+    transition:all .15s;
+  }
+  .nav-burger span{
+    width:20px;height:2.5px;
+    background:var(--ink);
+    border-radius:2px;
+    transition:all .25s;
+  }
+  .nav-burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .nav-burger.open span:nth-child(2){opacity:0}
+  .nav-burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  
+  /* Menu mobile dropdown */
+  .nav-mobile{
+    display:none;
+    position:absolute;top:100%;left:0;right:0;
+    background:var(--bg);
+    border-bottom:2px solid var(--ink);
+    padding:20px var(--space-container);
+    flex-direction:column;gap:4px;
+  }
+  .nav-mobile.open{display:flex}
+  .nav-mobile a{
+    padding:14px 16px;
+    border-radius:12px;
+    font-weight:600;
+    transition:background .15s;
+  }
+  .nav-mobile a:hover{background:var(--bg-2)}
+
+  @media(max-width:880px){
+    .nav-links{display:none}
+    .nav-cta{display:none}
+    .nav-burger{display:flex}
+  }
+
+  /* ============================================
+     HERO
+     ============================================ */
+  .hero{
+    position:relative;
+    padding-top:clamp(40px, 6vw, 80px);
+    padding-bottom:clamp(60px, 8vw, 100px);
+    overflow:hidden;
+  }
+  .hero-bg-blob{
+    position:absolute;
+    top:-100px;right:-150px;
+    width:clamp(300px, 50vw, 600px);
+    height:clamp(300px, 50vw, 600px);
+    background:radial-gradient(circle,var(--orange-light) 0%,transparent 70%);
+    opacity:.4;
+    border-radius:50%;
+    z-index:0;
+    animation:float 8s ease-in-out infinite;
+    pointer-events:none;
+  }
+  .hero-bg-blob.two{
+    top:auto;bottom:-200px;left:-100px;right:auto;
+    background:radial-gradient(circle,var(--lime) 0%,transparent 70%);
+    opacity:.35;
+    animation-delay:-4s;
+  }
+  @keyframes float{
+    0%,100%{transform:translate(0,0)}
+    50%{transform:translate(30px,-30px)}
+  }
+
+  /* Decorative floating star (brand) */
+  .deco-star{
+    position:absolute;
+    width:60px;height:60px;
+    bottom:8%;left:4%;
+    z-index:1;
+    animation:spin 18s linear infinite;
+    filter:drop-shadow(4px 4px 0 var(--ink));
+    pointer-events:none;
+    opacity:0.85;
+  }
+  .deco-star.two{
+    bottom:auto;left:auto;
+    top:6%;right:3%;
+    width:44px;height:44px;
+    animation:spin 14s linear infinite reverse;
+  }
+  @keyframes spin{
+    from{transform:rotate(0deg)}
+    to{transform:rotate(360deg)}
+  }
+  @media(max-width:1100px){
+    .deco-star{display:none}
+  }
+
+  .hero-grid{
+    position:relative;z-index:2;
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:clamp(40px, 6vw, 60px);
+    align-items:center;
+  }
+  
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 14px;border-radius:999px;
+    background:var(--lime);
+    border:2px solid var(--ink);
+    font-weight:700;font-size:13px;
+    margin-bottom:24px;
+    animation:slideUp .6s .1s both;
+  }
+  .badge-dot{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.4)}
+  }
+
+  .hero h1{
+    font-size:var(--fs-h1);
+    margin-bottom:24px;
+    animation:slideUp .8s .2s both;
+  }
+  .hero h1 .highlight{
+    position:relative;display:inline-block;
+    color:var(--orange);
+  }
+  .hero h1 .highlight::after{
+    content:'';position:absolute;left:-4px;right:-4px;bottom:6%;height:18%;
+    background:var(--lime);z-index:-1;
+    transform:skewX(-6deg);
+  }
+  .hero h1 .underline{
+    text-decoration:underline;
+    text-decoration-color:var(--violet);
+    text-decoration-thickness:clamp(4px, 0.6vw, 6px);
+    text-underline-offset:clamp(4px, 0.8vw, 8px);
+  }
+  .hero p.lede{
+    font-size:var(--fs-lede);
+    color:var(--ink-soft);
+    max-width:520px;margin-bottom:32px;
+    animation:slideUp .8s .35s both;
+  }
+  .cta-row{
+    display:flex;gap:12px;flex-wrap:wrap;
+    animation:slideUp .8s .5s both;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:15px 26px;border-radius:999px;
+    font-weight:700;font-size:15px;
+    border:2.5px solid var(--ink);
+    cursor:pointer;transition:all .15s;
+    background:transparent;color:var(--ink);
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--orange);color:var(--white);
+    box-shadow:var(--shadow);
+  }
+  .btn-primary:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+  .btn-secondary:hover{background:var(--ink);color:var(--bg)}
+  .btn svg{width:18px;height:18px}
+
+  .trust-row{
+    margin-top:36px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    animation:slideUp .8s .65s both;
+  }
+  .avatars{display:flex}
+  .avatars span{
+    width:36px;height:36px;border-radius:50%;
+    border:2.5px solid var(--bg);
+    margin-left:-10px;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;font-size:13px;
+  }
+  .avatars span:nth-child(1){background:linear-gradient(135deg,var(--orange-light),var(--orange));margin-left:0}
+  .avatars span:nth-child(2){background:linear-gradient(135deg,#79F2C0,#3FB389)}
+  .avatars span:nth-child(3){background:linear-gradient(135deg,var(--violet),#9B7FFF)}
+  .avatars span:nth-child(4){background:linear-gradient(135deg,var(--pink),#FF7A98)}
+  .trust-text{font-size:14px;font-weight:600;line-height:1.4}
+  .trust-text span{color:var(--ink-muted);font-weight:500;display:block;font-size:13px;margin-top:2px}
+
+  /* Phone mockup */
+  .hero-right{
+    position:relative;
+    display:flex;justify-content:center;align-items:center;
+    animation:slideUp 1s .4s both;
+  }
+  .phone{
+    position:relative;
+    width:clamp(240px, 30vw, 300px);
+    aspect-ratio:300/600;
+    background:var(--ink);
+    border-radius:clamp(36px, 5vw, 48px);
+    padding:14px;
+    box-shadow:var(--shadow-lg);
+    transform:rotate(-4deg);
+    transition:transform .4s;
+  }
+  .phone:hover{transform:rotate(-2deg) translateY(-8px)}
+  .phone-screen{
+    width:100%;height:100%;
+    background:var(--cream);
+    border-radius:clamp(28px, 4vw, 36px);
+    overflow:hidden;
+    position:relative;
+    display:flex;flex-direction:column;
+  }
+  .phone-notch{
+    position:absolute;top:10px;left:50%;transform:translateX(-50%);
+    width:90px;height:24px;background:var(--ink);border-radius:14px;z-index:3;
+  }
+  .phone-header{
+    padding:48px 18px 14px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .phone-greeting{font-family:'Bricolage Grotesque';font-weight:700;font-size:16px;line-height:1.2}
+  .phone-greeting small{display:block;font-family:'Manrope';font-weight:500;font-size:11px;color:var(--ink-muted);letter-spacing:0;margin-top:4px}
+  .phone-bell{width:30px;height:30px;border-radius:50%;background:var(--lime);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px}
+
+  .phone-search{
+    margin:0 14px 12px;
+    padding:9px 12px;background:#fff;
+    border:1.5px solid var(--ink);
+    border-radius:999px;
+    font-size:11px;color:var(--ink-muted);
+    display:flex;align-items:center;gap:6px;
+  }
+  .phone-categories{padding:0 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
+  .pcat{
+    aspect-ratio:1;border-radius:12px;
+    border:1.5px solid var(--ink);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-size:16px;
+    gap:2px;
+    font-family:'Bricolage Grotesque';
+    font-weight:700;
+  }
+  .pcat small{font-size:7.5px;font-weight:600;font-family:'Manrope'}
+  .pcat:nth-child(1){background:var(--orange);color:#fff}
+  .pcat:nth-child(2){background:var(--lime)}
+  .pcat:nth-child(3){background:var(--pink)}
+  .pcat:nth-child(4){background:var(--mint)}
+
+  .phone-card{
+    margin:0 14px 10px;padding:12px;
+    background:#fff;border:1.5px solid var(--ink);border-radius:14px;
+    box-shadow:3px 3px 0 var(--ink);
+  }
+  .phone-card-title{font-family:'Bricolage Grotesque';font-weight:700;font-size:12px;margin-bottom:7px}
+  .phone-progress{
+    height:5px;background:var(--bg-2);border-radius:999px;overflow:hidden;
+    margin-bottom:7px;
+  }
+  .phone-progress-bar{
+    height:100%;width:65%;background:var(--orange);
+    border-radius:999px;
+    animation:progress 2.5s ease-in-out infinite;
+  }
+  @keyframes progress{
+    0%{width:30%}50%{width:75%}100%{width:30%}
+  }
+  .phone-status{display:flex;justify-content:space-between;font-size:9px;color:var(--ink-muted);font-weight:600;gap:8px}
+  .phone-status strong{color:var(--ink)}
+
+  /* Floating chips */
+  .float-chip{
+    position:absolute;
+    background:#fff;border:2px solid var(--ink);border-radius:12px;
+    padding:9px 12px;
+    box-shadow:var(--shadow-sm);
+    font-weight:700;font-size:12px;
+    display:flex;align-items:center;gap:7px;
+    z-index:3;
+    white-space:nowrap;
+  }
+  .float-chip.one{top:8%;left:-8%;background:var(--lime);animation:bobble 4s ease-in-out infinite}
+  .float-chip.two{bottom:18%;right:-6%;background:var(--pink);animation:bobble 4s ease-in-out -1.5s infinite}
+  .float-chip.three{top:50%;left:-14%;background:#fff;animation:bobble 4s ease-in-out -3s infinite}
+  .float-chip .ic{font-size:16px}
+  @keyframes bobble{
+    0%,100%{transform:translateY(0) rotate(-2deg)}
+    50%{transform:translateY(-10px) rotate(2deg)}
+  }
+
+  @keyframes slideUp{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  /* Hero responsive */
+  @media(max-width:880px){
+    .hero-grid{grid-template-columns:1fr;gap:60px}
+    .hero-right{order:-1}
+    .phone{transform:rotate(-3deg) scale(0.9)}
+    .cta-row .btn{flex:1;min-width:160px}
+  }
+  @media(max-width:480px){
+    .float-chip{font-size:11px;padding:7px 10px}
+    .float-chip.one{left:-4%}
+    .float-chip.two{right:-2%}
+    .float-chip.three{left:-8%;font-size:10px}
+    .cta-row{flex-direction:column}
+    .cta-row .btn{width:100%}
+  }
+
+  /* ============================================
+     MARQUEE
+     ============================================ */
+  .marquee{
+    background:var(--ink);
+    color:var(--bg);
+    padding:16px 0;
+    overflow:hidden;
+    border-top:2px solid var(--ink);
+    border-bottom:2px solid var(--ink);
+  }
+  .marquee-track{
+    display:flex;gap:40px;
+    animation:scroll 28s linear infinite;
+    white-space:nowrap;
+    font-family:'Bricolage Grotesque';
+    font-weight:700;
+    font-size:clamp(16px, 2.2vw, 22px);
+  }
+  .marquee-track span{display:flex;align-items:center;gap:40px}
+  .marquee-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lime);flex-shrink:0}
+  @keyframes scroll{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+  }
+
+  /* ============================================
+     SECTIONS GÉNÉRALES
+     ============================================ */
+  .section{
+    padding-top:var(--space-section);
+    padding-bottom:var(--space-section);
+    position:relative;z-index:2;
+  }
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:clamp(40px, 6vw, 60px);
+    gap:32px;flex-wrap:wrap;
+  }
+  .section-head > div:first-child{flex:1;min-width:280px}
+  .section-head h2{
+    font-size:var(--fs-h2);
+    max-width:700px;
+  }
+  .section-head h2 em{
+    font-style:normal;
+    background:var(--lime);
+    padding:0 12px;
+    border:2.5px solid var(--ink);
+    border-radius:14px;
+    display:inline-block;
+    transform:rotate(-2deg);
+  }
+  .section-head .eyebrow{
+    font-family:'Bricolage Grotesque';font-weight:700;
+    text-transform:uppercase;letter-spacing:0.15em;font-size:13px;
+    color:var(--orange);margin-bottom:12px;
+  }
+  .section-head .head-aside{
+    max-width:380px;
+    font-size:var(--fs-body);
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+
+  /* ============================================
+     SERVICES
+     ============================================ */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:20px;
+  }
+  .service{
+    padding:32px 26px;
+    border-radius:var(--radius);
+    border:2.5px solid var(--ink);
+    background:#fff;
+    transition:all .25s;
+    position:relative;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .service:hover{transform:translate(-4px,-4px);box-shadow:var(--shadow)}
+  .service:nth-child(1){background:var(--orange-light)}
+  .service:nth-child(2){background:var(--lime)}
+  .service:nth-child(3){background:var(--pink)}
+  .service:nth-child(4){background:var(--mint)}
+  .service-ico{
+    width:60px;height:60px;border-radius:16px;
+    background:rgba(255,255,255,0.5);
+    border:2px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    font-size:28px;margin-bottom:20px;
+  }
+  .service h3{font-size:var(--fs-h3);margin-bottom:10px}
+  .service p{font-size:15px;font-weight:500;line-height:1.5;flex:1}
+  .service .tag{
+    margin-top:20px;
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:'Bricolage Grotesque';font-weight:700;font-size:13px;
+    text-transform:uppercase;letter-spacing:0.08em;
+  }
+  .service .tag::after{content:'→';font-size:18px;transition:transform .2s}
+  .service:hover .tag::after{transform:translateX(4px)}
+
+  @media(max-width:980px){
+    .services-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:480px){
+    .services-grid{grid-template-columns:1fr;gap:16px}
+    .service{padding:28px 22px}
+  }
+
+  /* ============================================
+     COMMENT ÇA MARCHE
+     ============================================ */
+  .how{
+    background:var(--ink);
+    color:var(--bg);
+    border-radius:clamp(28px, 4vw, 40px) clamp(28px, 4vw, 40px) 0 0;
+    margin-top:40px;
+  }
+  .how .section-head h2{color:var(--bg)}
+  .how .section-head h2 em{background:var(--orange);color:var(--white);border-color:var(--bg)}
+  .how .section-head .eyebrow{color:var(--lime)}
+
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:32px;
+    position:relative;
+  }
+  .step{
+    position:relative;padding-top:20px;
+  }
+  .step-num{
+    font-family:'Bricolage Grotesque';font-weight:800;
+    font-size:clamp(80px, 10vw, 120px);
+    line-height:1;
+    color:transparent;
+    -webkit-text-stroke:2px var(--lime);
+    margin-bottom:12px;
+  }
+  .step h3{font-size:clamp(22px, 3vw, 28px);margin-bottom:12px;color:var(--bg)}
+  .step p{color:#a8aeac;font-size:15px;max-width:300px;line-height:1.6}
+  .step-line{
+    position:absolute;top:50px;right:-20px;
+    width:40px;height:2px;
+    background:repeating-linear-gradient(90deg,var(--lime) 0 6px,transparent 6px 12px);
+  }
+  .step:last-child .step-line{display:none}
+
+  @media(max-width:880px){
+    .steps{grid-template-columns:1fr;gap:40px}
+    .step-line{display:none}
+    .step-num{font-size:80px}
+  }
+
+  /* ============================================
+     BENEFITS
+     ============================================ */
+  .benefits-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+  .benefit{
+    padding:32px 26px;
+    background:#fff;
+    border:2.5px solid var(--ink);
+    border-radius:var(--radius);
+    transition:all .25s;
+  }
+  .benefit:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-sm)}
+  .benefit-num{
+    font-family:'Bricolage Grotesque';font-weight:800;
+    font-size:48px;line-height:1;
+    margin-bottom:12px;
+  }
+  .benefit h3{font-size:var(--fs-h3);margin-bottom:10px}
+  .benefit p{font-size:15px;color:var(--ink-soft);line-height:1.6}
+
+  @media(max-width:880px){
+    .benefits-grid{grid-template-columns:repeat(2, 1fr)}
+  }
+  @media(max-width:520px){
+    .benefits-grid{grid-template-columns:1fr;gap:16px}
+    .benefit{padding:28px 22px}
+  }
+
+  /* ============================================
+     DOWNLOAD CTA
+     ============================================ */
+  .download-card{
+    background:var(--orange);
+    border:3px solid var(--ink);
+    border-radius:clamp(28px, 4vw, 40px);
+    padding:clamp(40px, 6vw, 80px) clamp(28px, 5vw, 60px);
+    position:relative;
+    overflow:hidden;
+    box-shadow:var(--shadow-lg);
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    align-items:center;
+    gap:clamp(32px, 5vw, 60px);
+  }
+  .download-card::before{
+    content:'';position:absolute;
+    top:-100px;right:-100px;width:300px;height:300px;
+    background:var(--lime);border-radius:50%;
+    opacity:0.4;
+    pointer-events:none;
+  }
+  .download-card::after{
+    content:'';position:absolute;
+    bottom:-80px;left:-80px;width:220px;height:220px;
+    background:var(--pink);border-radius:50%;
+    opacity:0.35;
+    pointer-events:none;
+  }
+  .download-text{position:relative;z-index:2;color:var(--white)}
+  .download-text .eyebrow{
+    color:var(--lime);font-family:'Bricolage Grotesque';font-weight:700;
+    text-transform:uppercase;letter-spacing:0.15em;font-size:13px;margin-bottom:16px;
+  }
+  .download-text h2{
+    font-size:var(--fs-h2);
+    margin-bottom:20px;color:var(--white);
+  }
+  .download-text p{font-size:17px;margin-bottom:32px;max-width:480px;line-height:1.6}
+  .stores{display:flex;gap:14px;flex-wrap:wrap}
+  .store-btn{
+    display:inline-flex;align-items:center;gap:12px;
+    background:var(--ink);color:var(--bg);
+    padding:14px 22px;border-radius:16px;
+    border:2.5px solid var(--ink);
+    font-weight:600;
+    transition:all .15s;
+    box-shadow:5px 5px 0 rgba(0,0,0,0.3);
+  }
+  .store-btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(0,0,0,0.3);background:var(--bg);color:var(--ink)}
+  .store-btn .ico{font-size:28px;line-height:1}
+  .store-btn small{display:block;font-size:11px;opacity:0.85;font-weight:500}
+  .store-btn strong{display:block;font-size:17px;font-family:'Bricolage Grotesque';font-weight:800}
+
+  .download-visual{
+    position:relative;z-index:2;
+    display:flex;justify-content:center;
+  }
+  .qr-card{
+    background:var(--bg);
+    border:2.5px solid var(--ink);
+    border-radius:24px;
+    padding:22px;
+    box-shadow:var(--shadow);
+    transform:rotate(3deg);
+    transition:transform .3s;
+  }
+  .qr-card:hover{transform:rotate(0deg)}
+  .qr-code{
+    width:clamp(160px, 18vw, 200px);
+    height:clamp(160px, 18vw, 200px);
+    background:
+      conic-gradient(from 45deg at 20% 20%,var(--ink) 0 25%,transparent 0 100%),
+      conic-gradient(from 45deg at 80% 20%,var(--ink) 0 25%,transparent 0 100%),
+      conic-gradient(from 45deg at 20% 80%,var(--ink) 0 25%,transparent 0 100%);
+    background-color:var(--bg);
+    border:2px solid var(--ink);
+    border-radius:14px;
+    position:relative;
+    overflow:hidden;
+  }
+  .qr-code::before{
+    content:'';position:absolute;inset:25%;
+    background-image:
+      linear-gradient(var(--ink) 50%,transparent 50%),
+      linear-gradient(90deg,var(--ink) 50%,transparent 50%);
+    background-size:12px 12px,12px 12px;
+    mix-blend-mode:multiply;
+  }
+  .qr-card p{
+    text-align:center;margin-top:14px;
+    font-family:'Bricolage Grotesque';font-weight:700;font-size:14px;
+  }
+
+  @media(max-width:880px){
+    .download-card{grid-template-columns:1fr;text-align:center}
+    .download-text p{margin-left:auto;margin-right:auto}
+    .stores{justify-content:center}
+  }
+  @media(max-width:480px){
+    .store-btn{flex:1;justify-content:center;min-width:140px}
+  }
+
+  /* ============================================
+     FOOTER
+     ============================================ */
+  footer{
+    background:var(--ink);color:var(--bg);
+    padding-top:clamp(50px, 8vw, 80px);
+    padding-bottom:32px;
+    position:relative;z-index:2;
+  }
+  .footer-top{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:40px;
+    border-bottom:1px solid #2a302e;
+  }
+  .footer-brand .logo{color:var(--bg);margin-bottom:16px}
+  .footer-brand p{color:#a8aeac;max-width:320px;font-size:15px;line-height:1.6}
+  .footer-col h4{
+    font-size:14px;text-transform:uppercase;letter-spacing:0.12em;
+    color:var(--lime);margin-bottom:18px;font-family:'Bricolage Grotesque';
+  }
+  .footer-col a{
+    display:block;color:#d4d8d6;font-size:15px;
+    margin-bottom:10px;transition:color .15s;
+  }
+  .footer-col a:hover{color:var(--lime)}
+  .footer-bottom{
+    padding-top:28px;
+    display:flex;justify-content:space-between;align-items:center;
+    color:#a8aeac;font-size:14px;flex-wrap:wrap;gap:16px;
+  }
+  .socials{display:flex;gap:10px}
+  .socials a{
+    width:40px;height:40px;border-radius:50%;
+    background:#2a302e;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .2s;color:var(--bg);
+  }
+  .socials a:hover{background:var(--lime);color:var(--ink)}
+
+  @media(max-width:880px){
+    .footer-top{grid-template-columns:1fr 1fr;gap:32px}
+    .footer-brand{grid-column:1/-1}
+  }
+  @media(max-width:480px){
+    .footer-top{grid-template-columns:1fr;gap:28px}
+    .footer-bottom{flex-direction:column;text-align:center}
+  }
+
+  /* ============================================
+     ANIMATIONS SCROLL
+     ============================================ */
+  .reveal{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+
+  /* Réduit les animations pour les utilisateurs qui les évitent */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation-duration:.01ms !important;
+      transition-duration:.01ms !important;
+    }
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== NAV ============== -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="binqStar" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FF8A2E"/>
+              <stop offset="100%" stop-color="#FF4A0E"/>
+            </linearGradient>
+          </defs>
+          <path d="M50 6 L61.5 38 L96 38 L68.5 58.5 L79 91 L50 71 L21 91 L31.5 58.5 L4 38 L38.5 38 Z" fill="url(#binqStar)" stroke="#0B0F0E" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M40 50 Q40 42 50 42 Q60 42 60 50 M36 52 L64 52 L62 74 L38 74 Z" fill="#FFF8EC" stroke="#0B0F0E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </span>
+      binq
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#how">Comment ça marche</a>
+      <a href="#avantages">Avantages</a>
+      <a href="#telecharger">Télécharger</a>
+    </div>
+    <a href="#telecharger" class="nav-cta">Obtenir l'app</a>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#how">Comment ça marche</a>
+    <a href="#avantages">Avantages</a>
+    <a href="#telecharger">Télécharger</a>
+    <a href="#telecharger" style="background:var(--ink);color:var(--bg);text-align:center;margin-top:8px">Obtenir l'app →</a>
+  </div>
+</nav>
+
+<!-- ============== HERO ============== -->
+<section class="hero">
+  <div class="hero-bg-blob"></div>
+  <div class="hero-bg-blob two"></div>
+
+  <svg class="deco-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M50 6 L61.5 38 L96 38 L68.5 58.5 L79 91 L50 71 L21 91 L31.5 58.5 L4 38 L38.5 38 Z" fill="#FF5B2E" stroke="#0B0F0E" stroke-width="2.5" stroke-linejoin="round"/>
+  </svg>
+  <svg class="deco-star two" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M50 6 L61.5 38 L96 38 L68.5 58.5 L79 91 L50 71 L21 91 L31.5 58.5 L4 38 L38.5 38 Z" fill="#D4FF3F" stroke="#0B0F0E" stroke-width="2.5" stroke-linejoin="round"/>
+  </svg>
+
+  <div class="container hero-grid">
+    <div class="hero-left">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Livraison en moins de 30 min
+      </div>
+      <h1>
+        Tout ce dont<br>
+        vous avez besoin,<br>
+        <span class="highlight">livré</span> <span class="underline">maintenant.</span>
+      </h1>
+      <p class="lede">
+        Repas chauds, courses du quotidien, colis urgents — Binq apporte tout chez vous, où que vous soyez. Une seule app, des milliers de possibilités.
+      </p>
+      <div class="cta-row">
+        <a href="#telecharger" class="btn btn-primary">
+          Commander maintenant
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#how" class="btn btn-secondary">Comment ça marche</a>
+      </div>
+      <div class="trust-row">
+        <div class="avatars">
+          <span>A</span><span>K</span><span>M</span><span>+</span>
+        </div>
+        <div class="trust-text">
+          50,000+ utilisateurs satisfaits
+          <span>★★★★★ Note moyenne 4.9/5</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="float-chip one">
+        <span class="ic">🍽️</span> Repas livré !
+      </div>
+      <div class="float-chip two">
+        <span class="ic">📦</span> Colis en route
+      </div>
+      <div class="float-chip three">
+        <span class="ic">⚡</span> 12 min
+      </div>
+
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-header">
+            <div class="phone-greeting">
+              <span style="display:inline-flex;align-items:center;gap:6px">
+                <svg width="18" height="18" viewBox="0 0 100 100" style="filter:drop-shadow(1.5px 1.5px 0 #0B0F0E)">
+                  <defs>
+                    <linearGradient id="phStar" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#FF8A2E"/>
+                      <stop offset="100%" stop-color="#FF4A0E"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M50 6 L61.5 38 L96 38 L68.5 58.5 L79 91 L50 71 L21 91 L31.5 58.5 L4 38 L38.5 38 Z" fill="url(#phStar)" stroke="#0B0F0E" stroke-width="3"/>
+                </svg>
+                Salut Aïcha 👋
+              </span>
+              <small>Où livrons-nous ?</small>
+            </div>
+            <div class="phone-bell">🔔</div>
+          </div>
+          <div class="phone-search">
+            🔍 Rechercher un service...
+          </div>
+          <div class="phone-categories">
+            <div class="pcat">🍔<small>Repas</small></div>
+            <div class="pcat">🛒<small>Courses</small></div>
+            <div class="pcat">📦<small>Colis</small></div>
+            <div class="pcat">💊<small>Pharma</small></div>
+          </div>
+          <div class="phone-card">
+            <div class="phone-card-title">🛵 Livraison en cours</div>
+            <div class="phone-progress">
+              <div class="phone-progress-bar"></div>
+            </div>
+            <div class="phone-status">
+              <span>Cmd #BQ2841</span>
+              <strong>8 min</strong>
+            </div>
+          </div>
+          <div class="phone-card" style="background:var(--lime)">
+            <div class="phone-card-title">🎁 Offre du jour</div>
+            <p style="font-size:11px;font-weight:500;line-height:1.4">-25% sur votre première commande avec BINQ25</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== MARQUEE ============== -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>
+      🍽️ REPAS <span class="marquee-dot"></span> 🛒 COURSES <span class="marquee-dot"></span> 📦 COLIS <span class="marquee-dot"></span> 💊 PHARMACIE <span class="marquee-dot"></span> 🎁 CADEAUX <span class="marquee-dot"></span> 📱 ÉLECTRONIQUE <span class="marquee-dot"></span> 👕 MODE <span class="marquee-dot"></span>
+      🍽️ REPAS <span class="marquee-dot"></span> 🛒 COURSES <span class="marquee-dot"></span> 📦 COLIS <span class="marquee-dot"></span> 💊 PHARMACIE <span class="marquee-dot"></span> 🎁 CADEAUX <span class="marquee-dot"></span> 📱 ÉLECTRONIQUE <span class="marquee-dot"></span> 👕 MODE <span class="marquee-dot"></span>
+    </span>
+  </div>
+</div>
+
+<!-- ============== SERVICES ============== -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Nos services</div>
+        <h2>Une app, <em>tous les services</em> à la demande.</h2>
+      </div>
+      <p class="head-aside">
+        Que vous ayez faim, soyez à court de courses ou besoin d'envoyer un colis urgent — on s'en occupe.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service reveal">
+        <div class="service-ico">🍽️</div>
+        <h3>Repas & Restos</h3>
+        <p>Vos restaurants préférés livrés au chaud en moins de 30 minutes.</p>
+        <span class="tag">Commander</span>
+      </div>
+      <div class="service reveal">
+        <div class="service-ico">🛒</div>
+        <h3>Courses & Marché</h3>
+        <p>Supermarchés et marchés locaux, livrés en un clin d'œil.</p>
+        <span class="tag">Faire mes courses</span>
+      </div>
+      <div class="service reveal">
+        <div class="service-ico">📦</div>
+        <h3>Colis & Coursier</h3>
+        <p>Envoyez ou recevez vos colis en ville le jour même.</p>
+        <span class="tag">Envoyer un colis</span>
+      </div>
+      <div class="service reveal">
+        <div class="service-ico">💊</div>
+        <h3>Pharmacie & Plus</h3>
+        <p>Médicaments, cadeaux, électronique — tout ce qu'il vous faut.</p>
+        <span class="tag">Découvrir</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== COMMENT ÇA MARCHE ============== -->
+<section class="section how" id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Comment ça marche</div>
+        <h2>3 étapes, <em>zéro stress.</em></h2>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-line"></div>
+        <h3>Choisissez un service</h3>
+        <p>Ouvrez l'app et sélectionnez ce dont vous avez besoin : repas, courses, colis ou autre.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-line"></div>
+        <h3>Passez commande</h3>
+        <p>Personnalisez votre demande, ajoutez l'adresse et payez en quelques tapotements.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h3>Suivez en direct</h3>
+        <p>Suivez votre coursier en temps réel et recevez votre commande, fraîche et rapide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== BENEFITS ============== -->
+<section class="section" id="avantages">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Pourquoi Binq</div>
+        <h2>Conçu pour <em>vous simplifier</em> la vie.</h2>
+      </div>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit reveal">
+        <div class="benefit-num">⚡</div>
+        <h3>Rapide comme l'éclair</h3>
+        <p>Livraison express en 30 minutes ou moins. Notre réseau de coursiers est partout en ville.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-num">🎯</div>
+        <h3>Suivi en temps réel</h3>
+        <p>Visualisez votre coursier sur la carte à chaque instant. Plus de surprises, plus d'attente inutile.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-num">💳</div>
+        <h3>Paiement flexible</h3>
+        <p>Mobile money, carte, espèces — payez comme bon vous semble, en toute sécurité.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-num">🤝</div>
+        <h3>Support 7j/7</h3>
+        <p>Notre équipe est disponible à tout moment pour répondre à vos questions et besoins.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-num">💰</div>
+        <h3>Prix transparents</h3>
+        <p>Pas de frais cachés. Vous voyez le prix total avant de confirmer votre commande.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-num">🌍</div>
+        <h3>Partout en ville</h3>
+        <p>Une couverture étendue dans votre ville, avec une expansion constante vers de nouveaux quartiers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== DOWNLOAD ============== -->
+<section class="section" id="telecharger">
+  <div class="container">
+    <div class="download-card reveal">
+      <div class="download-text">
+        <div class="eyebrow">Téléchargez l'app</div>
+        <h2>Votre quotidien,<br>en un seul tap.</h2>
+        <p>Disponible gratuitement sur iOS et Android. Rejoignez des milliers d'utilisateurs qui ont déjà adopté Binq.</p>
+        <div class="stores">
+          <a href="#" class="store-btn">
+            <span class="ico">🍎</span>
+            <span>
+              <small>Télécharger sur</small>
+              <strong>App Store</strong>
+            </span>
+          </a>
+          <a href="#" class="store-btn">
+            <span class="ico">▶</span>
+            <span>
+              <small>Disponible sur</small>
+              <strong>Google Play</strong>
+            </span>
+          </a>
+        </div>
+      </div>
+      <div class="download-visual">
+        <div class="qr-card">
+          <div class="qr-code"></div>
+          <p>Scanner pour télécharger</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="binqStarFooter" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FF8A2E"/>
+                  <stop offset="100%" stop-color="#FF4A0E"/>
+                </linearGradient>
+              </defs>
+              <path d="M50 6 L61.5 38 L96 38 L68.5 58.5 L79 91 L50 71 L21 91 L31.5 58.5 L4 38 L38.5 38 Z" fill="url(#binqStarFooter)" stroke="#FFF8EC" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M40 50 Q40 42 50 42 Q60 42 60 50 M36 52 L64 52 L62 74 L38 74 Z" fill="#FFF8EC" stroke="#0B0F0E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+          </span>
+          binq
+        </div>
+        <p>L'app de livraison à la demande qui simplifie votre quotidien. Tout, livré, partout.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#">Repas & Restos</a>
+        <a href="#">Courses</a>
+        <a href="#">Colis</a>
+        <a href="#">Pharmacie</a>
+      </div>
+      <div class="footer-col">
+        <h4>Entreprise</h4>
+        <a href="#">À propos</a>
+        <a href="#">Carrières</a>
+        <a href="#">Devenir partenaire</a>
+        <a href="#">Devenir coursier</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Centre d'aide</a>
+        <a href="#">Nous contacter</a>
+        <a href="#">Confidentialité</a>
+        <a href="#">CGU</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Binq. Tous droits réservés.</span>
+      <div class="socials">
+        <a href="#" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+        </a>
+        <a href="#" aria-label="TikTok">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Menu mobile
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      burger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('in'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -50px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
